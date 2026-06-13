@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EasyHtml - About Us</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Outfit', 'sans-serif'],
+            },
+            colors: {
+              primary: '#6366f1',
+              dark: '#0f172a',
+              darker: '#0b0f19',
+              panel: '#1e293b'
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="bg-darker text-white antialiased overflow-x-hidden selection:bg-primary selection:text-white relative">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-0 opacity-20 pointer-events-none">
+        <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary blur-[150px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-indigo-500 blur-[150px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-darker/80 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                <div class="w-10 h-10 rounded-lg overflow-hidden shadow-[0_0_15px_rgba(99,102,241,0.5)] border border-gray-700">
+                    <img src="./assets/logo.png" alt="Logo" class="w-full h-full object-cover" />
+                </div>
+                <h1 class="text-2xl font-display font-bold text-white tracking-wide">Easy<span class="text-primary">Html</span></h1>
+            </a>
+            <div class="hidden md:flex gap-8 items-center text-sm font-medium text-gray-300">
+                <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                <a href="about.html" class="text-white hover:text-primary transition-colors">About Us</a>
+                <a href="subscription.html" class="hover:text-primary transition-colors">Pricing</a>
+                <a href="contact.html" class="hover:text-primary transition-colors">Contact</a>
+            </div>
+            <a href="welcome.html" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold hover:scale-105 hover:shadow-[0_0_20px_rgba(99,102,241,0.5)] transition-all">
+                Open Builder
+            </a>
+        </div>
+    </nav>
+
+    <main class="relative z-10 pt-40 pb-32 px-6 flex flex-col items-center max-w-5xl mx-auto">
+        <h1 class="text-5xl md:text-7xl font-display font-bold mb-6 tracking-tight text-center animate-fade-in-up">
+            About <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">EasyHtml</span>
+        </h1>
+        <p class="text-xl text-gray-400 mb-16 max-w-3xl text-center font-light leading-relaxed animate-fade-in-up" style="animation-delay: 0.1s">
+            We believe that building a beautiful presence on the internet shouldn't require reading documentation for hours. Our mission is to democratize web creation.
+        </p>
+
+        <!-- Our Story -->
+        <div class="w-full bg-panel border border-gray-800 rounded-3xl p-10 md:p-16 mb-16 animate-fade-in-up" style="animation-delay: 0.2s">
+            <h2 class="text-3xl font-display font-bold mb-6">Our Story</h2>
+            <div class="prose prose-invert prose-lg max-w-none text-gray-400">
+                <p class="mb-4">EasyHtml was born out of frustration. Seeing amazing founders get bogged down by the technical complexities of launching a simple landing page.</p>
+                <p>Created by Raj Mishra, the vision for EasyHtml was simple: provide an interface that feels like drawing on a canvas, but generates clean, production-ready code that developers love. By blending Tailwind CSS with an intuitive inline editor, we bridged the gap between design and engineering.</p>
+            </div>
+        </div>
+
+        <!-- Future Scope -->
+        <div class="w-full relative animate-fade-in-up" style="animation-delay: 0.3s">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary to-purple-600 rounded-3xl blur opacity-20"></div>
+            <div class="w-full bg-darker border border-primary/30 rounded-3xl p-10 md:p-16 relative z-10">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-rocket text-2xl text-primary"></i>
+                    </div>
+                    <h2 class="text-3xl font-display font-bold">The Future Scope</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-panel p-6 rounded-2xl border border-gray-800">
+                        <h3 class="text-xl font-bold mb-3 flex items-center gap-2"><i class="fa-brands fa-react text-blue-400"></i> Next.js Integration</h3>
+                        <p class="text-gray-400 text-sm">We are actively working on allowing exports not just to HTML, but to fully-functional React/Next.js repositories with routing built-in.</p>
+                    </div>
+                    <div class="bg-panel p-6 rounded-2xl border border-gray-800">
+                        <h3 class="text-xl font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-database text-green-400"></i> Database Connections</h3>
+                        <p class="text-gray-400 text-sm">Soon, you'll be able to link your forms and dynamic data directly to databases like Supabase or Firebase without leaving the editor.</p>
+                    </div>
+                    <div class="bg-panel p-6 rounded-2xl border border-gray-800 md:col-span-2">
+                        <h3 class="text-xl font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-layer-group text-purple-400"></i> Full Dynamic Website Builder</h3>
+                        <p class="text-gray-400 text-sm">Our ultimate goal: giving you the power to create complex, multi-page web applications with authentication and dashboards entirely via drag-and-drop. Landing pages are just the beginning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-12 relative z-10 bg-darker mt-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                <img src="./assets/logo.png" class="w-8 h-8 rounded" />
+                <span class="font-display font-bold text-xl text-white">Easy<span class="text-primary">Html</span></span>
+            </a>
+            <div class="flex flex-col items-center md:items-end gap-2 text-sm text-gray-400">
+                <p>&copy; 2026 EasyHtml. All rights reserved.</p>
+                <div class="flex items-center gap-4 mt-2">
+                    <span class="text-gray-500">Built by Raj Mishra:</span>
+                    <a href="mailto:mishra.raj.edu@gmail.com" class="hover:text-primary transition-colors"><i class="fa-solid fa-envelope"></i> Email</a>
+                    <a href="https://www.linkedin.com/in/raj-mishra-51a3732a0" target="_blank" class="hover:text-primary transition-colors"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                    <a href="https://github.com/Raj-Mgif" target="_blank" class="hover:text-primary transition-colors"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="https://porfolio-raj.vercel.app/" target="_blank" class="hover:text-primary transition-colors"><i class="fa-solid fa-globe"></i> Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EasyHtml - Premium Landing Page Builder</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Outfit', 'sans-serif'],
+            },
+            colors: {
+              primary: '#6366f1',
+              dark: '#0f172a',
+              darker: '#0b0f19',
+              panel: '#1e293b'
+            }
+          }
+        }
+      }
+    </script>
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <style>
+        /* Restrict template editing */
+        #delete-section { display: none !important; }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800 antialiased overflow-hidden selection:bg-primary selection:text-white">
+
+    <!-- ==================== EDITOR WORKSPACE ==================== -->
+    <div id="editor-workspace" class="h-screen w-screen flex flex-col opacity-100 bg-darker">
+        
+        <!-- Header -->
+        <header class="h-16 border-b border-gray-800 bg-dark flex justify-between items-center px-6 shrink-0 z-20 shadow-sm relative">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                <div class="w-8 h-8 rounded overflow-hidden shadow-[0_0_10px_rgba(99,102,241,0.4)] border border-gray-700">
+                    <img src="./assets/logo.png" alt="Logo" class="w-full h-full object-cover" />
+                </div>
+                <h1 class="text-xl font-display font-bold text-white tracking-wide">Easy<span class="text-primary">Html</span></h1>
+            </a>
+
+            <div class="flex items-center gap-4">
+                <button id="export-btn" class="flex items-center gap-2 bg-white text-darker font-semibold px-5 py-2 rounded-md hover:bg-gray-200 transition-colors shadow-lg">
+                    <i class="fa-solid fa-download"></i> Export HTML
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="flex-1 flex overflow-hidden">
+            
+            <!-- Components Panel Removed for Template Editor -->
+
+            <!-- Canvas Wrapper (Center) -->
+            <section id="canvas-wrapper" class="flex-1 overflow-auto bg-darker p-4 md:p-8 custom-scrollbar relative flex justify-center items-start">
+                
+                <!-- The Actual Canvas matching desktop width -->
+                <div class="bg-white min-h-[800px] h-fit w-full max-w-[1200px] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col relative transition-all duration-300 ring-1 ring-gray-800 mb-24">
+                    
+                    <!-- Editor Overlay Header -->
+                    <div class="bg-gray-100 border-b p-2 flex justify-center items-center text-xs text-gray-400 font-medium">
+                        Live Preview - 1200px
+                    </div>
+
+                    <!-- Dynamic Page Content -->
+                    <div id="page-content" class="flex-1 flex flex-col">
+                        <div class="flex-1 flex flex-col items-center justify-center text-center p-12 opacity-50">
+                            <i class="fa-solid fa-layer-group text-6xl text-gray-300 mb-4"></i>
+                            <p class="text-gray-500 font-medium">Your canvas is empty.</p>
+                            <p class="text-gray-400 text-sm mt-2">Click a component on the left to add it.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Properties Panel (Right) -->
+            <aside class="w-80 border-l border-gray-800 bg-panel flex flex-col shrink-0 relative z-10 shadow-xl overflow-hidden">
+                <div class="p-5 border-b border-gray-800 shrink-0 bg-panel z-10">
+                    <h2 class="text-xs uppercase tracking-wider font-bold text-gray-400">Properties & Styling</h2>
+                </div>
+                
+                <div id="properties-panel" class="flex-1 overflow-y-auto p-5 custom-scrollbar text-gray-300">
+                    <div class="flex flex-col items-center justify-center h-40 text-center opacity-50">
+                        <i class="fa-solid fa-hand-pointer text-3xl text-gray-500 mb-3"></i>
+                        <p class="text-sm">Select a section in the preview to edit its properties.</p>
+                    </div>
+                </div>
+
+                <!-- Global Theme Panel -->
+                <div id="theme-panel" class="p-5 border-t border-gray-800 bg-dark/50 shrink-0">
+                    <div class="flex items-center gap-2 mb-4 cursor-pointer" id="theme-toggle-header">
+                        <i class="fa-solid fa-palette text-primary"></i>
+                        <h3 class="font-bold text-gray-200 text-sm uppercase tracking-wide">Global Theme</h3>
+                    </div>
+                    
+                    <div id="theme-controls" class="space-y-4 hidden">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-2">Global Background Image</label>
+                            <div class="relative">
+                                <input id="global-bg-file" type="file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                                <button class="w-full bg-gray-800 text-gray-300 p-2 rounded text-sm font-medium hover:bg-gray-700 border border-gray-700 flex items-center justify-center gap-2 relative z-0"><i class="fa-solid fa-upload"></i> Upload Image</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-2">Primary Color</label>
+                            <div class="flex items-center gap-3">
+                                <input id="primary-color" type="color" value="#4f46e5" class="w-10 h-10 rounded cursor-pointer bg-transparent border-0 p-0" />
+                                <span class="text-xs font-mono text-gray-500" id="primary-color-text">#4f46e5</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-2">Background Color</label>
+                            <div class="flex items-center gap-3">
+                                <input id="background-color" type="color" value="#ffffff" class="w-10 h-10 rounded cursor-pointer bg-transparent border-0 p-0" />
+                                <span class="text-xs font-mono text-gray-500" id="bg-color-text">#ffffff</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-2">Text Color</label>
+                            <div class="flex items-center gap-3">
+                                <input id="text-color" type="color" value="#111827" class="w-10 h-10 rounded cursor-pointer bg-transparent border-0 p-0" />
+                                <span class="text-xs font-mono text-gray-500" id="text-color-text">#111827</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </main>
+    </div>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- App Scripts -->
+    <script src="./js/state.js"></script>
+    <script src="./js/components.js"></script>
+    <script src="./js/renderer.js"></script>
+    <script src="./js/properties.js"></script>
+    <script src="./js/actions.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/theme.js"></script>
+    <script src="./js/theme-events.js"></script>
+    <script src="./js/export.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
